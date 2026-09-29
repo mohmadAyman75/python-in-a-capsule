@@ -1,0 +1,5 @@
+print(type(3))
+print(type(4.8))
+print(type("Latte"))
+print(type(True))
+print(type(None))

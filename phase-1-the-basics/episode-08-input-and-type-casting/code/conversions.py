@@ -1,0 +1,5 @@
+print(int("25"))
+print(int(2.9))
+print(float("2.5"))
+print(str(60) + " EGP")
+print(bool(""), bool("0"))

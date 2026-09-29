@@ -1,0 +1,6 @@
+[
+  {"type": "drink", "name": "Latte", "price": 60},
+  {"type": "drink", "name": "Mocha", "price": 65},
+  {"type": "item", "name": "Cheesecake", "price": 85, "stock": 5},
+  {"type": "item", "name": "Cookie", "price": 30, "stock": 20}
+]

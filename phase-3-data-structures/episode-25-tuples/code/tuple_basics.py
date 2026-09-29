@@ -1,0 +1,5 @@
+location = (30.04, 31.23)
+item = ("Latte", 60, True)
+print(item[0], item[-1])
+print(len(item))
+print(item[:2])
