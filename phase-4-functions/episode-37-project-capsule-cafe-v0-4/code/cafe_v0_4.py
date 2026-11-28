@@ -1,66 +1,205 @@
-MENU = {"espresso": 45, "latte": 60, "mocha": 65,
-        "tea": 25, "cheesecake": 85, "cookie": 30}
-DISCOUNT_FROM = 200
+# ==================================================
+#  Capsule Café v0.4  -  cafe.py
+#  ONE file that grows. Every episode adds a few lines.
+#
+#  This is the file at the end of episode 37 (end of phase 4).
+#  It starts from the file of episode 36.
+#  Look for  # NEW 37  and  # CHANGED 37  and  # REMOVED 37:
+#    - every part of the café is a function with a clear name
+#    - main() calls them in order: read main() and you know the whole café
+#    - clean up: combo, show_info and the countdown were practice
+# ==================================================
+
+import random                                  # ready-made tools for random things
 
 
-def show_menu():
-    for name, price in MENU.items():
-        print(f"  {name.title():<11}{price:>4} EGP")
+# ---------- Tools ----------
+def print_line(char="-", width=30):
+    """Print a line: char, width times."""
+    print(char * width)
 
 
-def ask_qty(prompt="  qty: "):
-    qty = input(prompt)
-    while not qty.isdigit():
-        qty = input("  numbers only: ")
-    return int(qty)
+def percent_of(amount, percent):
+    """Return percent % of amount: percent_of(200, 10) -> 20.0"""
+    return amount * percent / 100
 
 
-def add_item(cart):
-    item = input("  item: ").strip().lower()
-    if item not in MENU:
-        print("  not on the menu")
-        return
-    cart[item] = cart.get(item, 0) + ask_qty()
+def ask_yes(question):
+    """Ask a yes/no question. Return True for yes."""
+    return input(question).strip().lower() == "yes"
 
 
-def remove_item(cart):
-    item = input("  remove: ").strip().lower()
-    if cart.pop(item, None) is None:
-        print("  not in your cart")
+def add_items(order, *items):                  # *items = any number of items
+    """Add every item to the order list."""
+    for item in items:
+        order.append(item)
+    print(f"  + {', '.join(items)}")
 
 
-def subtotal(cart):
-    return sum([MENU[i] * q for i, q in cart.items()])
+# REMOVED 37: show_info, combo, countdown - our practice for episodes 33 + 36
+def make_cart(order):
+    """Return a dict item -> how many, in the menu order."""
+    return {item: order.count(item) for item in menu if item in order}
 
 
-def discount_for(amount):
-    return 10 if amount >= DISCOUNT_FROM else 0
+def cart_total(cart):
+    """Return the money for everything in the cart."""
+    return sum([menu[item] * count for item, count in cart.items()])
 
 
-def print_receipt(cart):
-    sub = subtotal(cart)
-    disc = discount_for(sub)
-    print("  " + "-" * 28)
-    for item, qty in cart.items():
-        print(f"  {item.title():<12}x{qty:<3}{MENU[item] * qty:>10}")
-    print("  " + "-" * 28)
-    print(f"  {'Subtotal':<16}{sub:>10}")
-    print(f"  {'Discount':<16}{disc:>9}%")
-    print(f"  {'TO PAY':<16}{sub * (100 - disc) / 100:>10.2f}")
+def discount_for(total, has_card):
+    """Return the discount in EGP (the rules of episode 14)."""
+    if total >= 200:
+        return percent_of(total, discount_percent)
+    if has_card:
+        return percent_of(total, card_percent)
+    return 0
 
 
-def main():
-    cart = {}
-    actions = {"a": add_item, "r": remove_item}
+def undo(order):
+    """Take out the last item."""
+    if order:
+        print(f"  - 1 {order.pop()}")
+
+
+def show_cart(order):
+    """Print the cart so far."""
+    for item, count in make_cart(order).items():
+        print(f"  {count} x {item}")
+
+
+# ---------- Settings ----------
+menu = {"tea": 20, "latte": 60, "cake": 85, "cookie": 30, "special": 75}
+specials = ("Spanish Latte", "Hot Chocolate", "Mango Juice")
+special = random.choice(specials)
+discount_percent = 10        # 10% off when you spend 200 EGP or more
+card_percent = 5             # or 5% off with a Capsule card
+star_price = 50              # every 50 EGP = 1 star
+commands = {"undo": undo, "cart": show_cart}   # CHANGED 37: a dict of functions
+
+
+# ---------- The café, part by part ----------
+def show_sign():                               # CHANGED 37: part 1 is a function now
+    """Print the café sign."""
+    welcome = "Welcome to Capsule Café"
+    print_line("=")
+    print(f"{welcome:^30}")
+    print_line("=")
+    hours = ("8 AM", "12 AM")
+    opens, closes = hours
+    print(f"Open daily: {opens} - {closes}")
+    print()
+
+
+def show_menu():                               # CHANGED 37
+    """Print the menu and today's offers."""
+    print("MENU")
+    for number, (item, price) in enumerate(menu.items(), start=1):
+        print(f"{number})", item.title(), price, "EGP", sep="\t")
+    cheapest = min(menu, key=menu.get)
+    print(f"Cheapest: {cheapest.title()} ({menu[cheapest]} EGP)")
+    print(f"Today's special: {special} {menu['special']} EGP")
+    print(f"Spend 200 EGP or more: {discount_percent}% off!")
+    print(f"Capsule card: {card_percent}% off")
+    print()
+
+
+def say_hello():                               # CHANGED 37
+    """Ask the name and the card. Return (name, has_card)."""
+    name = input("Your name (Enter to skip): ").strip().title()
+    if not name:
+        name = "Guest"
+    print("Hi", name, "- what would you like?")
+    has_card = ask_yes("Do you have a Capsule card? (yes/no): ")
+    return name, has_card                      # 2 values -> 1 tuple
+
+
+def take_order():                              # CHANGED 37
+    """Ask for items until done. Return the order list."""
+    order = []
+    print("Add:", ", ".join(menu), "- or: 2 latte, cart, undo, done")
     while True:
-        cmd = input("\n[m]enu [a]dd [r]emove [p]ay: ").strip().lower()
-        if cmd == "p":
-            print_receipt(cart)
+        item = input("Add: ").strip().lower()
+        if item == "done":
             break
-        elif cmd == "m":
-            show_menu()
-        elif cmd in actions:
-            actions[cmd](cart)
+        if item in commands:                   # undo or cart
+            commands[item](order)
+            continue
+        how_many = 1                           # "2 latte" -> 2 lattes
+        parts = item.split()
+        if len(parts) == 2 and parts[0].isdigit():
+            how_many, item = int(parts[0]), parts[1]
+        if item not in menu:
+            print("  Not on the menu!")
+            continue
+        add_items(order, *([item] * how_many))
+    return order
 
 
-main()
+def make_bill(cart, has_card):                 # CHANGED 37
+    """Do the math. Return a dict with every number of the bill."""
+    total = cart_total(cart)
+    discount = discount_for(total, has_card)
+    print(f"Total: {total} EGP")
+    print(f"To pay: {total - discount:.2f} EGP")
+    return {
+        "total": total,
+        "discount": discount,
+        "to_pay": total - discount,
+        "stars": total // star_price,                     # how many 50s fit?
+        "next_star": star_price - total % star_price,     # how much more for the next star
+        "free_cookie": total >= 200 or has_card,
+    }
+
+
+def pay(to_pay):                               # CHANGED 37
+    """Take the money until it is enough. Return (paid, change)."""
+    paid = float(input("You pay: "))
+    while paid < to_pay:
+        print(f"You need {to_pay - paid:.2f} EGP more!")
+        paid = paid + float(input("Add: "))
+    return paid, paid - to_pay
+
+
+def print_receipt(name, order, cart, bill, paid, change):   # CHANGED 37
+    """Print the whole receipt."""
+    print()
+    print_line()
+    print(f"Order for {name}")
+    print("Your order:", ", ".join(map(str.title, sorted(order))))
+    labels = {"special": special}
+    biggest_first = sorted(cart.items(), key=lambda pair: menu[pair[0]] * pair[1], reverse=True)
+    for item, count in biggest_first:          # the most money first
+        print(f"{labels.get(item, item.title())} x{count} = {menu[item] * count} EGP")
+    print_line()
+    print(f"Total: {bill['total']} EGP")
+    print(f"Discount: {bill['discount']:.2f} EGP")
+    print(f"To pay: {bill['to_pay']:.2f} EGP")
+    print(f"Paid: {paid:.2f} EGP")
+    print(f"Change: {change:.2f} EGP")
+    print_line()
+    star_word = "star" if bill["stars"] == 1 else "stars"
+    print(f"You got {bill['stars']} {star_word}")
+    print(f"Spend {bill['next_star']} EGP more for 1 more star")
+    if bill["free_cookie"]:
+        print("+ a FREE cookie for you!")
+    if random.randint(1, 10) == 1:             # 1 customer in 10 is lucky
+        print("Lucky you: a FREE cake today!")
+    print_line(char="=")
+    print(f"Thank you, {name}! See you soon :)")
+
+
+# ---------- main: the whole café in 10 lines ----------
+def main():                                    # NEW 37: read main() and you know the whole café
+    """Serve 1 customer, from hello to the receipt."""
+    show_sign()
+    show_menu()
+    name, has_card = say_hello()
+    order = take_order()
+    cart = make_cart(order)
+    bill = make_bill(cart, has_card)
+    paid, change = pay(bill["to_pay"])
+    print_receipt(name, order, cart, bill, paid, change)
+
+
+main()                                         # NEW 37: 1 call starts everything

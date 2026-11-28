@@ -25,7 +25,7 @@ From episode 08, Capsule Café is **one file — `cafe.py` — that grows**. Eac
 | 10 | Capsule card, free cookie, VIP (`True` / `False`) | [cafe.py](episode-10-comparison-and-logic/code/cafe.py) |
 | 11 | phone number, order number, a letter on your cup | [cafe.py](episode-11-strings-indexing-and-slicing/code/cafe.py) |
 | 12 | cleans what you type + a nice receipt with f-strings | [cafe.py](episode-12-string-methods-and-f-strings/code/cafe.py) |
-| 13 | today's special + split the bill → **v0.1** | [cafe_v0_1.py](episode-13-project-capsule-cafe-v0-1/code/cafe_v0_1.py) |
+| 13 | today's special + a clean-up → **v0.1** | [cafe_v0_1.py](episode-13-project-capsule-cafe-v0-1/code/cafe_v0_1.py) |
 
 ## Assignment 1
 

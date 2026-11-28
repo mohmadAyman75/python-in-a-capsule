@@ -14,44 +14,39 @@
 
 ## Capsule Café — this episode
 
-> Open **your `cafe.py` from [episode 16](../episode-16-while-loops/code/cafe.py)** and keep going.
-> Look for `# NEW 17` and `# CHANGED 17` in [`code/cafe.py`](code/cafe.py).
+> **Joining here?** You don't need the old episodes: take the [`cafe.py` of episode 16](../episode-16-while-loops/code/cafe.py) (136 lines) — its parts: 1. The sign · 2. The menu · 3. Hello · 4. The order · 5. The bill · 6. Pay · 7. The receipt.
 
-| part | what we add | the range |
+Look for `# NEW 17` and `# CHANGED 17` in [`code/cafe.py`](code/cafe.py).
+
+Know how many times → `for`. Waiting for something → `while`.
+
+| part | what we add | how |
 |---|---|---|
+| the end | the countdown — now with `for` | `range(3, 0, -1)` |
 | 7. The receipt | a stars card with 10 boxes | `range(1, 11)` + `if` |
-| the end | "Making item 1 of 5…" | `range(1, items + 1)` |
-| the end | the countdown again — now with `for` | `range(3, 0, -1)` |
 
 **The new lines:**
 
 ```python
 # 7. The receipt
-print("Stars card:", end=" ")                      # NEW 17: 10 boxes, 1 box = 1 star
-for box in range(1, 11):                           # NEW 17: 1, 2, ... 10
+print("Stars card:", end=" ")                  # NEW 17: 10 boxes, 1 box = 1 star
+for box in range(1, 11):                       # NEW 17: 1, 2, ... 10
     if box <= stars:
         print("[x]", end=" ")
     else:
         print("[ ]", end=" ")
-print()                                            # NEW 17: end the line
+print()                                        # NEW 17
 
-# the end
-items = tea_count + latte_count + cake_count + special_count     # NEW 17
-for number in range(1, items + 1):                 # NEW 17: 1 ... items
-    print(f"Making item {number} of {items}...")
-
-for seconds in range(3, 0, -1):                    # CHANGED 17: while -> for: 3, 2, 1
+for seconds in range(3, 0, -1):                # CHANGED 17: while -> for: 3, 2, 1
     print("Your order is ready in", seconds)
 ```
 
 **The same countdown, two ways:**
 
-| `while` (episode 16) | `for` (episode 17) |
-|---|---|
-| `seconds = 3` · `while seconds > 0:` · `seconds -= 1` | `for seconds in range(3, 0, -1):` |
-| you make the counter and change it | the counter is automatic |
-
-Know how many times → `for`. Waiting for something → `while`.
+| episode | way | the code |
+|---|---|---|
+| 16 | `while` | `seconds = 3` · `while seconds > 0:` · `seconds -= 1` |
+| 17 | `for` | `for seconds in range(3, 0, -1):` |
 
 **Run it:**
 
@@ -74,8 +69,6 @@ Capsule card: 5% off
 Your name (Enter to skip): sara
 Hi Sara - what would you like?
 Do you have a Capsule card? (yes/no): no
-Phone number: 01012345678
-Phone OK: True
 How many tea? 2
 How many latte? 1
 How many cake? 1
@@ -83,14 +76,10 @@ How many Spanish Latte? 0
 Latte size? (S/M/L): m
 Total: 185 EGP
 To pay: 185.00 EGP
-How many people will pay? 1
-Each person pays 185.00 EGP
 You pay: 200
 
 ------------------------------
-Order #678  -  Sara
-Phone: 010*****678
-On your cup: S
+Order for Sara
 Tea x2 = 40 EGP
 Latte (M) x1 = 60 EGP
 Cake x1 = 85 EGP
@@ -98,21 +87,14 @@ Cake x1 = 85 EGP
 Total: 185 EGP
 Discount: 0.00 EGP
 To pay: 185.00 EGP
-Split: 1 people, 185.00 EGP each
 Paid: 200.00 EGP
-Enough money: True
 Change: 15.00 EGP
 ------------------------------
 You got 3 stars
 Stars card: [x] [x] [x] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 Spend 15 EGP more for 1 more star
-Level: Bronze
 ------------------------------
 Thank you, Sara! See you soon :)
-Making item 1 of 4...
-Making item 2 of 4...
-Making item 3 of 4...
-Making item 4 of 4...
 Your order is ready in 3
 Your order is ready in 2
 Your order is ready in 1

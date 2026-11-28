@@ -2,67 +2,76 @@
 
 **Phase 2 project — a café program that keeps running and makes decisions**
 
-> **Capsule Café v0.2** is finished in this episode: the same `cafe.py` we grew since episode 08,
-> plus `random` — a new special every time and a lucky game.
+> **Capsule Café v0.2** is finished in this episode: `random` — a new special every time — and a clean-up, so phase 3 starts light.
+
 
 ## What you will learn
 
 - Meet random
 - Guess the number
 - Capsule Café v0.2: a random special
-- Capsule Café v0.2: the lucky game
+- Capsule Café v0.2: clean up
 - What we used in phase 2
 - Assignment 2
 
 ## Capsule Café — this episode
 
-> Open **your `cafe.py` from [episode 19](../episode-19-nested-loops-and-problem-solving/code/cafe.py)** and keep going.
-> Look for `# NEW 20` and `# CHANGED 20` in [`code/cafe_v0_2.py`](code/cafe_v0_2.py).
+> **Joining here?** You don't need the old episodes: take the [`cafe.py` of episode 19](../episode-19-nested-loops-and-problem-solving/code/cafe.py) (175 lines) — its parts: 1. The sign · 2. The menu · 3. Hello · 4. The order · 5. The bill · 6. Pay · 7. The receipt.
+
+Look for `# NEW 20` and `# CHANGED 20` (and `# REMOVED 20`) in [`code/cafe_v0_2.py`](code/cafe_v0_2.py).
+
+The phase project: `import random` — a new special every time and 1 lucky customer in 10. Then the **clean-up**: the latte size, the coupon, VIP, the stars card and the countdown were practice for this phase. The café keeps its core, so phase 3 starts light.
 
 | part | what we add | how |
 |---|---|---|
 | the top | a ready-made tool for random things | `import random` |
 | 2. The menu | a new special every time | `random.choice(...)` |
-| 5. The bill | the lucky game: guess 1–5 in 2 tries → 5% more off | `random.randint(1, 5)` · `for` · `break` · `else` |
+| 7. The receipt | 1 customer in 10 gets a free cake | `random.randint(1, 10)` |
+| everywhere | clean up the practice parts | `# REMOVED 20` notes |
 
 **The new lines:**
 
 ```python
-import random                            # NEW 20: a ready-made tool for random things
+import random                                  # NEW 20: ready-made tools for random things
 
 # 2. The menu
-special = random.choice("Spanish Latte,Hot Chocolate,Mango Juice".split(","))   # CHANGED 20: a new special every time!
+special = random.choice("Spanish Latte,Hot Chocolate,Mango Juice".split(","))   # CHANGED 20: a new special every time
+
+# REMOVED 20: is_open - the sign already says when we are open
+
+# 4. The order
+# REMOVED 20: the latte size (size, latte_price) - our practice for match in episode 15
 
 # 5. The bill
-game_percent = 0                                   # NEW 20: the lucky game
-play = input("Play the lucky game? (yes/no): ").strip().lower()   # NEW 20
-if play == "yes":                                  # NEW 20
-    secret = random.randint(1, 5)                  # a random number from 1 to 5
-    for attempt in range(2):                       # 2 tries
-        guess = input("  Guess a number from 1 to 5: ").strip()
-        if guess == str(secret):
-            game_percent = 5
-            print("  You win: 5% more off!")
-            break
-        print("  No!")
-    else:
-        print(f"  It was {secret}. Next time!")
-discount = discount + total * (coupon_percent + game_percent) / 100    # CHANGED 20: + the game
+# REMOVED 20: the coupon (coupon_percent, code, attempt) and its discount line - our practice for for/else in episode 18
+
+# REMOVED 20: vip - the free cookie is enough
+
+# 7. The receipt
+if latte_count > 0:
+    print(f"Latte x{latte_count} = {latte_total} EGP")   # CHANGED 20
+
+# REMOVED 20: the stars card (row, col, box) - our practice for loops in episodes 17 + 19
+
+if random.randint(1, 10) == 1:                 # NEW 20: 1 customer in 10 is lucky
+    print("Lucky you: a FREE cake today!")
+
+# REMOVED 20: the countdown (seconds) - our practice for while/for in episodes 16 + 17
 ```
 
-**What we used in v0.2** — all of phase 2 in one file:
+**Phase 2 in the café** — what stays and what was practice:
 
 | episode | idea | in the café |
 |---|---|---|
-| 14 | `if` / `elif` / `else` | discount rules, level, no `x0` lines |
-| 15 | truthy, nested `if`, `match`, one-line if | *Guest*, latte size, card = free L, star / stars |
-| 16 | `while` | phone check, pay until it is enough |
-| 17 | `for` + `range` | stars card, making items, countdown |
-| 18 | `while True`, `break`, `continue`, loop `else` | order item by item, coupon with 3 tries |
-| 19 | nested loops | change in notes, stars card in 2 rows |
-| 20 | `import random` | today's special, the lucky game |
+| 14 | `if` / `elif` / `else` | the discount rules, no `x0` lines — **stays** |
+| 15 | truthy, `match`, nested `if`, one-line if | *Guest* and star/stars — **stay** · latte size — practice |
+| 16 | `while` | pay until it is enough — **stays** · countdown — practice |
+| 17 | `for` + `range` | stars card — practice |
+| 18 | `while True`, `break`, `continue`, loop `else` | the order loop — **stays** · coupon — practice |
+| 19 | nested loops | stars card in 2 rows — practice |
+| 20 | `import random` | random special, lucky customer — **stay** |
 
-**Run it:** (your special and the secret number will be different — that is `random`)
+**Run it:**
 
 <!-- run:start -->
 ```
@@ -76,86 +85,49 @@ Tea     20      EGP
 Latte   60      EGP
 Cake    85      EGP
 Today's special: Hot Chocolate 75 EGP
-Open now: True
 Spend 200 EGP or more: 10% off!
 Capsule card: 5% off
 
 Your name (Enter to skip): sara
 Hi Sara - what would you like?
 Do you have a Capsule card? (yes/no): yes
-Phone number: 01012345678
-Phone OK: True
-Add items: tea, latte, cake or special. Type done to finish.
-Add: tea
+Add (tea, latte, cake, special or done): tea
   + 1 tea
-Add: tea
+Add (tea, latte, cake, special or done): tea
   + 1 tea
-Add: latte
+Add (tea, latte, cake, special or done): latte
   + 1 latte
-Add: cake
+Add (tea, latte, cake, special or done): cake
   + 1 cake
-Add: special
+Add (tea, latte, cake, special or done): special
   + 1 special
-Add: done
-Latte size? (S/M/L): L
-Capsule card: LARGE for the price of M!
-Coupon code (Enter = no coupon):
-Play the lucky game? (yes/no): yes
-  Guess a number from 1 to 5: 1
-  No!
-  Guess a number from 1 to 5: 2
-  You win: 5% more off!
+Add (tea, latte, cake, special or done): done
 Total: 260 EGP
-To pay: 221.00 EGP
-How many people will pay? 2
-Each person pays 110.50 EGP
+To pay: 234.00 EGP
 You pay: 300
 
 ------------------------------
-Order #678  -  Sara
-Phone: 010*****678
-On your cup: S
+Order for Sara
 Tea x2 = 40 EGP
-Latte (L) x1 = 60 EGP
+Latte x1 = 60 EGP
 Cake x1 = 85 EGP
 Hot Chocolate x1 = 75 EGP
 ------------------------------
 Total: 260 EGP
-Discount: 39.00 EGP
-To pay: 221.00 EGP
-Split: 2 people, 110.50 EGP each
+Discount: 26.00 EGP
+To pay: 234.00 EGP
 Paid: 300.00 EGP
-Enough money: True
-Change: 79.00 EGP
-  50 EGP
-  20 EGP
-  5 EGP
-  1 EGP
-  1 EGP
-  1 EGP
-  1 EGP
+Change: 66.00 EGP
 ------------------------------
 You got 5 stars
-Stars card:
-[x] [x] [x] [x] [x]
-[ ] [ ] [ ] [ ] [ ]
 Spend 40 EGP more for 1 more star
-Level: Silver
 + a FREE cookie for you!
-You are a VIP :)
 ------------------------------
 Thank you, Sara! See you soon :)
-Making item 1 of 5...
-Making item 2 of 5...
-Making item 3 of 5...
-Making item 4 of 5...
-Making item 5 of 5...
-Your order is ready in 3
-Your order is ready in 2
-Your order is ready in 1
-Your order is ready. Enjoy :)
 ```
 <!-- run:end -->
+
+> **Next episode (21):** lists — many values in one variable.
 
 ## Files
 

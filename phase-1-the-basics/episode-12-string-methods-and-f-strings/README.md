@@ -94,7 +94,7 @@ Thank you, Sara Ahmed! See you soon :)
 ```
 <!-- run:end -->
 
-> **Next episode (13):** the phase project — today's special, split the bill, and **Capsule Café v0.1**.
+> **Next episode (13):** the phase project — today's special, a clean-up, and **Capsule Café v0.1**.
 
 ## Files
 
