@@ -1,0 +1,7 @@
+# Files Git should NOT save
+.venv/
+__pycache__/
+# real customer data stays private
+orders.txt
+orders.json
+report.csv
